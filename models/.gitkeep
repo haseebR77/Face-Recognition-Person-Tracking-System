@@ -1,0 +1,2 @@
+# Place YOLO model weights here (yolo11n.pt).
+# The model is auto-downloaded on first run if not present.
