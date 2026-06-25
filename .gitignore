@@ -10,6 +10,7 @@ venv/
 
 # Models & data (large / local)
 models/*.pt
+models/*.onnx
 users_db.npz
 
 # IDE

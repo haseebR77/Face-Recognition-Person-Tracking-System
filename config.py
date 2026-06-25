@@ -19,6 +19,13 @@ YOLO_MODEL_PATH = os.path.join(MODELS_DIR, YOLO_MODEL_NAME)
 INSIGHTFACE_MODEL = "buffalo_l"
 
 # ---------------------------------------------------------------------------
+# Emotion / mood detection (HSEmotion ONNX)
+# ---------------------------------------------------------------------------
+EMOTION_MODEL_NAME = "enet_b0_8_best_afew"
+EMOTION_MIN_CONFIDENCE = 0.35
+EMOTION_SMOOTHING_FRAMES = 6
+
+# ---------------------------------------------------------------------------
 # Face recognition
 # ---------------------------------------------------------------------------
 COSINE_SIMILARITY_THRESHOLD = 0.60

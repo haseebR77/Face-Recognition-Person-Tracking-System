@@ -15,6 +15,7 @@ import numpy as np
 
 from camera_pipeline import CameraPipeline, FrameStats
 from config import CAMERA_HEIGHT, CAMERA_INDEX, CAMERA_WIDTH, MODELS_DIR
+from emotion_detection import EmotionEngine, EmotionTrackManager
 from face_database import DatabaseError, FaceDatabase
 from face_enrollment import FaceEnrollment
 from face_recognition import FaceRecognitionEngine
@@ -31,6 +32,8 @@ class Application:
         self.face_engine = FaceRecognitionEngine()
         self.tracker = PersonTracker()
         self.identity_manager = TrackIdentityManager(self.face_engine)
+        self.emotion_engine = EmotionEngine()
+        self.emotion_manager = EmotionTrackManager(self.emotion_engine)
         self.pipeline: Optional[CameraPipeline] = None
         self.enrollment = FaceEnrollment(self.database, self.face_engine)
 
@@ -67,11 +70,19 @@ class Application:
         if not self.tracker.initialize():
             raise RuntimeError(self.tracker.error_message or "YOLO init failed.")
 
+        if not self.emotion_engine.initialize():
+            warnings.append(
+                f"Mood detection unavailable: {self.emotion_engine.error_message}. "
+                "Tracking and recognition will still work."
+            )
+
         self.pipeline = CameraPipeline(
             self.tracker,
             self.face_engine,
             self.database,
             self.identity_manager,
+            self.emotion_engine if self.emotion_engine.is_ready else None,
+            self.emotion_manager if self.emotion_engine.is_ready else None,
         )
         return warnings
 

@@ -233,7 +233,7 @@ class FaceTrackingGUI:
 
         tk.Label(
             title_block,
-            text="YOLO11  ·  ByteTrack  ·  InsightFace  —  Real-time person identification",
+            text="YOLO11  ·  ByteTrack  ·  InsightFace  ·  Mood Detection",
             font=FONTS["subtitle"],
             bg=COLORS["bg_elevated"],
             fg=COLORS["fg_muted"],
@@ -350,10 +350,10 @@ class FaceTrackingGUI:
 
         self._feed_hint = tk.Label(
             viewport_header,
-            text="Press Start Camera to begin",
-            font=FONTS["subtitle"],
+            text="Moods: Angry · Happy · Sad · Neutral · Surprised · Fearful · Disgust · Contempt",
+            font=("Segoe UI", 8),
             bg=COLORS["bg_card"],
-            fg=COLORS["fg_muted"],
+            fg=COLORS["fg_dim"],
         )
         self._feed_hint.pack(side=tk.RIGHT)
 
@@ -428,7 +428,9 @@ class FaceTrackingGUI:
                 fg=COLORS["success"] if running else COLORS["fg_dim"],
             )
             self._feed_hint.config(
-                text="Tracking active" if running else "Press Start Camera to begin"
+                text="Tracking + mood detection active"
+                if running
+                else "Moods: Angry · Happy · Sad · Neutral · Surprised · Fearful · Disgust · Contempt"
             )
             if running:
                 self._placeholder.place_forget()
